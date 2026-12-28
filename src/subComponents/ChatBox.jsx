@@ -1,7 +1,24 @@
 import { useState } from "react";
+import { Loading } from "./LoadSendMessage";
 
-export function ChatBox({ messages, currentConversation, user }) {
+export function ChatBox({ messages, currentConversation, user, setMessages }) {
   const [content, setContent] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleAddMessage = () => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: prev[prev.length - 1].id + 1,
+        content,
+        added: Date.now(),
+        senderId: user.id,
+        conversationId: currentConversation.id,
+      },
+    ]);
+    setContent("");
+  };
+
   const handleSubmit = async (conversationId) => {
     const apiUrl = import.meta.env.VITE_API_URL || "?";
     try {
@@ -24,9 +41,10 @@ export function ChatBox({ messages, currentConversation, user }) {
           data.message || "Fail to send message. Please try again.",
         );
       }
-      setContent("");
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -80,6 +98,7 @@ export function ChatBox({ messages, currentConversation, user }) {
                 </li>
               );
             })}
+            {loading && <Loading />}
           </ul>
         </div>
 
@@ -87,6 +106,8 @@ export function ChatBox({ messages, currentConversation, user }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            setLoading(true);
+            handleAddMessage();
             handleSubmit(currentConversation.id);
           }}
           className="shrink-0 bg-white border-t border-gray-200 px-4 py-3 flex items-center gap-3"
