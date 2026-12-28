@@ -1,15 +1,22 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loading } from "./LoadSendMessage";
 
 export function ChatBox({ messages, currentConversation, user, setMessages }) {
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [currentConversation?.id, messages]);
 
   const handleAddMessage = () => {
     setMessages((prev) => [
       ...prev,
       {
-        id: prev[prev.length - 1].id + 1,
+        id: prev.length > 0 ? prev[prev.length - 1].id + 1 : 0,
         content,
         added: Date.now(),
         senderId: user.id,
@@ -41,6 +48,7 @@ export function ChatBox({ messages, currentConversation, user, setMessages }) {
           data.message || "Fail to send message. Please try again.",
         );
       }
+      setMessages((prev) => [...prev, data.newMessage]);
     } catch (error) {
       console.error(error);
     } finally {
@@ -99,6 +107,7 @@ export function ChatBox({ messages, currentConversation, user, setMessages }) {
               );
             })}
             {loading && <Loading />}
+            <li ref={bottomRef}></li>
           </ul>
         </div>
 
