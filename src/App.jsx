@@ -35,9 +35,8 @@ function App() {
   return (
     <>
       <Toaster />
-      {user && <h1>Hello {user.name}</h1>}
       {/* <LogIn setUser={setUser} /> */}
-      <Dashboard />
+      <Dashboard user={user} />
     </>
   );
 }
