@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Conversation } from "../subComponents/Conversation";
-import { ChatBox } from "../subComponents/ChatBox";
+import { Outlet, useOutletContext } from "react-router";
 
-export function Dashboard({ user }) {
+export function Dashboard() {
+  const { user, setUser } = useOutletContext();
   const [messages, setMessages] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
   return (
@@ -17,18 +18,15 @@ export function Dashboard({ user }) {
           />
         </div>
 
-        {/* Chat area */}
-        <div className="flex-1 min-w-0">
-          {currentConversation && (
-            <ChatBox
-              key={currentConversation.id}
-              messages={messages}
-              currentConversation={currentConversation}
-              user={user}
-              setMessages={setMessages}
-            />
-          )}
-        </div>
+        <Outlet
+          context={{
+            messages,
+            currentConversation,
+            setMessages,
+            user,
+            setUser,
+          }}
+        />
       </div>
     </div>
   );
