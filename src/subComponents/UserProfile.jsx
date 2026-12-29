@@ -25,7 +25,7 @@ export function UserProfile() {
     }
   };
   return (
-    <div className="max-w-[600px] mx-auto px-5 py-8">
+    <div className="max-w-150 mx-auto px-5 py-8">
       {/* Profile card */}
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
         {/* Avatar section */}

@@ -60,9 +60,9 @@ export function ChatBox() {
   };
   return (
     <>
-      <div className="h-full w-full flex flex-col bg-gradient-to-br from-[#F6EA41] via-[#F5A46A] to-[#F048C6]">
+      <div className="h-full w-full flex flex-col bg-linear-to-br from-[#F6EA41] via-[#F5A46A] to-[#F048C6]">
         {/* Header */}
-        <div className="h-[64px] shrink-0 bg-white border-b border-gray-200 px-5 flex items-center gap-3">
+        <div className="h-16 shrink-0 bg-white border-b border-gray-200 px-5 flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
             {currentConversation?.name?.[0] || "C"}
           </div>
@@ -93,7 +93,7 @@ export function ChatBox() {
                         : "bg-white rounded-bl-sm"
                     }`}
                   >
-                    <p className="text-sm text-gray-800 break-words">
+                    <p className="text-sm text-gray-800 wrap-break-word">
                       {msg.content}
                     </p>
 

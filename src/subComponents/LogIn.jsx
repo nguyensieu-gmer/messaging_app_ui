@@ -40,8 +40,8 @@ export function LogIn() {
     }
   };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-white via-gray-50 to-gray-200 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl bg-gradient-to-br from-[#FFAA85] to-[#B3315F] p-8 text-white shadow-2xl">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-white via-gray-50 to-gray-200 px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl bg-linear-to-br from-[#FFAA85] to-[#B3315F] p-8 text-white shadow-2xl">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold text-white">Log in</h1>
         </div>

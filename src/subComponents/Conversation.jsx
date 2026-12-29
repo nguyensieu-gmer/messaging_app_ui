@@ -57,7 +57,7 @@ export function Conversation({
   return (
     <div className="h-full flex flex-col bg-white">
       {/* Header */}
-      <div className="h-[64px] shrink-0 px-4 flex items-center gap-3 border-b border-gray-100">
+      <div className="h-16 shrink-0 px-4 flex items-center gap-3 border-b border-gray-100">
         <button
           type="button"
           className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center"
