@@ -1,10 +1,13 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { Link, useNavigate, useOutletContext } from "react-router";
 
-export function LogIn({ setUser }) {
+export function LogIn() {
+  const { setUser } = useOutletContext();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [messages, setMessages] = useState([]);
+  const navigate = useNavigate();
   const apiUrl = import.meta.env.VITE_API_URL || "?";
 
   const handleSubmit = async (e) => {
@@ -29,6 +32,7 @@ export function LogIn({ setUser }) {
       setUser(data.user);
       setMessages([]);
       toast.success("Sign up successful");
+      navigate("/", { replace: true });
     } catch (error) {
       if (error.name !== "AbortError") {
         toast.error(error.message);
@@ -106,12 +110,12 @@ export function LogIn({ setUser }) {
 
         <p className="mt-6 text-center text-sm text-white/80">
           You don't have account?
-          <a
-            href="/"
+          <Link
+            to="/sign-up"
             className="ml-1 font-semibold text-white underline underline-offset-4 hover:text-white/70"
           >
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>
