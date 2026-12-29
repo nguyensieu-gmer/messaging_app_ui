@@ -16,7 +16,7 @@ export function UserNameChange() {
       return navigate("/profile");
     }
     try {
-      const res = await fetch(`${urlApi}/api/user/username`, {
+      const res = await fetch(`${urlApi}/api/user/name`, {
         method: "post",
         credentials: "include",
         headers: {
