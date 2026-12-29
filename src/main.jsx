@@ -10,6 +10,8 @@ import { ChatBox } from "./subComponents/ChatBox.jsx";
 import { Profile } from "./subComponents/Profile.jsx";
 import { ProtectedRouter } from "./component/ProtectedRouter.jsx";
 import { GuestRouter } from "./component/GuestRouter.jsx";
+import { UserProfile } from "./subComponents/UserProfile.jsx";
+import { UserNameChange } from "./subComponents/UserNameChange.jsx";
 
 const router = createBrowserRouter([
   {
@@ -24,7 +26,14 @@ const router = createBrowserRouter([
             element: <Dashboard />,
             children: [
               { index: true, element: <ChatBox /> },
-              { path: "profile", element: <Profile /> },
+              {
+                path: "profile",
+                element: <Profile />,
+                children: [
+                  { element: <UserProfile />, index: true },
+                  { path: "username", element: <UserNameChange /> },
+                ],
+              },
             ],
           },
         ],
