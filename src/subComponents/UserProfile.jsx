@@ -73,7 +73,10 @@ export function UserProfile() {
           </Link>
 
           {/* Email */}
-          <div className="flex items-center gap-4 px-4 py-4 hover:bg-gray-50 rounded-lg transition cursor-pointer">
+          <Link
+            to="/profile/useremail"
+            className="flex items-center gap-4 px-4 py-4 hover:bg-gray-50 rounded-lg transition cursor-pointer"
+          >
             <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
               <Mail size={20} className="text-[#3390ec]" />
             </div>
@@ -86,7 +89,7 @@ export function UserProfile() {
             </div>
 
             <ChevronRight size={18} className="text-gray-300" />
-          </div>
+          </Link>
         </div>
       </div>
 
