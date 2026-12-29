@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { Toaster } from "react-hot-toast";
-import { LogIn } from "./subComponents/LogIn";
-import { Conversation } from "./subComponents/Conversation";
-import { Dashboard } from "./component/Dashboard";
+import { Outlet } from "react-router";
 
 function App() {
   const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const apiUrl = import.meta.env.VITE_API_URL || "?";
+
   useEffect(() => {
     const controller = new AbortController();
     const fetchData = async () => {
@@ -22,21 +22,26 @@ function App() {
             data.message || "Fail to identify user throgh user's session",
           );
         }
-        setUser(data.user);
+
+        if (data.success) {
+          setUser(data.user);
+        }
       } catch (error) {
         if (error.name !== "AbortError") {
           console.log(error);
         }
+      } finally {
+        setAuthLoading(false);
       }
     };
     fetchData();
     return () => controller.abort();
   }, [apiUrl]);
+
   return (
     <>
       <Toaster />
-      {/* <LogIn setUser={setUser} /> */}
-      <Dashboard user={user} />
+      <Outlet context={{ user, setUser, authLoading }} />
     </>
   );
 }
