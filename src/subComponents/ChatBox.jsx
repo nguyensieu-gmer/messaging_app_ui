@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Loading } from "./LoadSendMessage";
+import { useOutletContext } from "react-router";
 
-export function ChatBox({ messages, currentConversation, user, setMessages }) {
+export function ChatBox() {
+  const { messages, currentConversation, user, setMessages } =
+    useOutletContext();
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef(null);
@@ -57,7 +60,7 @@ export function ChatBox({ messages, currentConversation, user, setMessages }) {
   };
   return (
     <>
-      <div className="h-full flex flex-col bg-[#f4f6f8]">
+      <div className="h-full w-full flex flex-col bg-gradient-to-br from-[#F6EA41] via-[#F5A46A] to-[#F048C6]">
         {/* Header */}
         <div className="h-[64px] shrink-0 bg-white border-b border-gray-200 px-5 flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
