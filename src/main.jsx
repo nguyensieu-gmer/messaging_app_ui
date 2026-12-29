@@ -12,6 +12,7 @@ import { ProtectedRouter } from "./component/ProtectedRouter.jsx";
 import { GuestRouter } from "./component/GuestRouter.jsx";
 import { UserProfile } from "./subComponents/UserProfile.jsx";
 import { UserNameChange } from "./subComponents/UserNameChange.jsx";
+import { UserEmailChange } from "./subComponents/userEmailChange.jsx";
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
                 children: [
                   { element: <UserProfile />, index: true },
                   { path: "username", element: <UserNameChange /> },
+                  { path: "useremail", element: <UserEmailChange /> },
                 ],
               },
             ],
