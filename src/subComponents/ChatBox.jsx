@@ -51,7 +51,11 @@ export function ChatBox() {
           data.message || "Fail to send message. Please try again.",
         );
       }
-      setMessages((prev) => [...prev, data.newMessage]);
+      setMessages((prev) => {
+        const newMsg = prev.slice(undefined, -1);
+        newMsg.push(data.newMessage);
+        return newMsg;
+      });
     } catch (error) {
       console.error(error);
     } finally {
