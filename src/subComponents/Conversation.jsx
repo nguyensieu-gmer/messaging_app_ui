@@ -1,5 +1,5 @@
-import { Menu } from "lucide-react";
-import { useEffect, useState } from "react";
+import { CircleX, Menu, UsersRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
 
@@ -12,6 +12,7 @@ export function Conversation({
   const [conversations, setConversations] = useState([]);
   const apiUrl = import.meta.env.VITE_API_URL || "?";
   const navigate = useNavigate();
+  const dialogRef = useRef(null);
 
   const handleOnclick = async (conversation) => {
     try {
@@ -58,10 +59,23 @@ export function Conversation({
     fetchData();
     return () => controller.abort();
   }, [apiUrl]);
+
+  const handleToggleDialog = () => {
+    if (dialogRef.current.open) {
+      dialogRef.current.close();
+      return;
+    }
+    dialogRef.current.show();
+  };
+
+  const handleCloseDialog = () => {
+    dialogRef.current.close();
+  };
+
   return (
     <div className="h-full flex flex-col bg-white">
       {/* Header */}
-      <div className="h-16 shrink-0 px-4 flex justify-between items-center gap-3 border-b border-gray-100">
+      <div className="h-16 relative shrink-0 px-4 flex justify-between items-center gap-3 border-b border-gray-100">
         {/* Profile button */}
         <button
           type="button"
@@ -78,12 +92,30 @@ export function Conversation({
         </button>
 
         {/* Menu button */}
+
         <button
           type="button"
+          onClick={handleToggleDialog}
           className="w-10 h-10 shrink-0 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
         >
           <Menu size={20} className="text-gray-600" />
         </button>
+        <dialog
+          ref={dialogRef}
+          className="absolute top-14 right-0 left-auto m-0 rounded-lg border shadow-2xl border-gray-100 p-2"
+        >
+          <div className="w-full">
+            <button
+              onClick={handleCloseDialog}
+              className="ml-auto rounded-full flex w-fit p-1.3 mb-1  bg-red-100 hover:text-red-400"
+            >
+              <CircleX />
+            </button>
+          </div>
+          <button className=" flex gap-2 w-full text-left px-4 py-2 rounded-md hover:bg-gray-100">
+            <UsersRound /> <p>Create Group</p>
+          </button>
+        </dialog>
       </div>
 
       {/* Search */}
