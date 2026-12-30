@@ -2,6 +2,7 @@ import { CircleX, Menu, UsersRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import { SearchBar } from "./SearchBar";
 
 export function Conversation({
   setMessages,
@@ -119,13 +120,7 @@ export function Conversation({
       </div>
 
       {/* Search */}
-      <div className="px-3 py-3">
-        <input
-          type="text"
-          placeholder="Search"
-          className="w-full bg-gray-100 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-400"
-        />
-      </div>
+      <SearchBar />
 
       {/* Conversation list */}
       <div className="flex-1 overflow-y-auto">
