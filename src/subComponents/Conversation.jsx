@@ -1,13 +1,17 @@
+import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
 
 export function Conversation({
   setMessages,
   currentConversation,
   setCurrentConversation,
+  user,
 }) {
   const [conversations, setConversations] = useState([]);
   const apiUrl = import.meta.env.VITE_API_URL || "?";
+  const navigate = useNavigate();
 
   const handleOnclick = async (conversation) => {
     try {
@@ -57,15 +61,29 @@ export function Conversation({
   return (
     <div className="h-full flex flex-col bg-white">
       {/* Header */}
-      <div className="h-16 shrink-0 px-4 flex items-center gap-3 border-b border-gray-100">
+      <div className="h-16 shrink-0 px-4 flex justify-between items-center gap-3 border-b border-gray-100">
+        {/* Profile button */}
         <button
           type="button"
-          className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center"
+          onClick={() => navigate("/profile")}
+          className="flex items-center gap-3 min-w-0 rounded-lg p-2 -ml-2 hover:bg-gray-100 transition-colors text-left"
         >
-          <span className="text-xl">☰</span>
+          <div className="w-10 h-10 shrink-0 rounded-full bg-blue-500 flex items-center justify-center text-white text-lg font-semibold">
+            {user.name?.[0]?.toUpperCase() || "?"}
+          </div>
+
+          <h3 className="font-semibold text-gray-800 truncate text-sm">
+            {user.name}
+          </h3>
         </button>
 
-        <h2 className="text-lg font-semibold text-gray-800">Messages</h2>
+        {/* Menu button */}
+        <button
+          type="button"
+          className="w-10 h-10 shrink-0 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
+        >
+          <Menu size={20} className="text-gray-600" />
+        </button>
       </div>
 
       {/* Search */}
