@@ -15,6 +15,7 @@ export function Dashboard() {
             setMessages={setMessages}
             setCurrentConversation={setCurrentConversation}
             currentConversation={currentConversation}
+            user={user}
           />
         </div>
 
