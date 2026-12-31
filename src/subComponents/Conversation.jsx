@@ -34,6 +34,7 @@ export function Conversation({
       }
       setCurrentConversation(conversation);
       setMessages(data.messages);
+      navigate(`/chat/${conversation.id}`);
     } catch (error) {
       toast.error(error.message || "Fail to received messages");
       console.error(error);
