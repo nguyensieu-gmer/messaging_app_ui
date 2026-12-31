@@ -81,7 +81,7 @@ export function Conversation({
         <button
           type="button"
           onClick={() => navigate("/profile")}
-          className="flex items-center gap-3 min-w-0 rounded-lg p-2 -ml-2 hover:bg-gray-100 transition-colors text-left"
+          className="flex items-center gap-3 min-w-0 w-full rounded-lg p-2 -ml-2 hover:bg-gray-100 transition-colors text-left"
         >
           <div className="w-10 h-10 shrink-0 rounded-full bg-blue-500 flex items-center justify-center text-white text-lg font-semibold">
             {user.name?.[0]?.toUpperCase() || "?"}
@@ -132,7 +132,7 @@ export function Conversation({
               type="button"
               onClick={() => handleOnclick(conversation)}
               key={conversation.id}
-              className={`w-full flex items-center gap-3 px-3 py-3 text-left transition ${
+              className={`w-full border-b-2 border-gray-100 flex items-center gap-3 px-3 py-3 text-left transition ${
                 isActive ? "bg-[#e5f1fb]" : "hover:bg-gray-50"
               }`}
             >
@@ -142,7 +142,7 @@ export function Conversation({
               </div>
 
               {/* Conversation information */}
-              <div className="flex-1 min-w-0 border-b border-gray-100 pb-3">
+              <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-semibold text-gray-800 truncate text-sm">
                     {conversation.name}
