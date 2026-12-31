@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
 import { SearchBar } from "./SearchBar";
 import { ConversationItem } from "./ConversationItem";
+import { SearchItem } from "./SearchItem";
 
 export function Conversation({
   setMessages,
@@ -132,18 +133,30 @@ export function Conversation({
 
       {/* Conversation list */}
       <div className="flex-1 overflow-y-auto">
-        {conversations.map((conversation) => {
-          const isActive = currentConversation?.id === conversation.id;
+        {isSearch ? (
+          <>
+            {searchedUsers.map((searchedUser) => {
+              return (
+                <SearchItem key={searchedUser.id} searchedUser={searchedUser} />
+              );
+            })}
+          </>
+        ) : (
+          <>
+            {conversations.map((conversation) => {
+              const isActive = currentConversation?.id === conversation.id;
 
-          return (
-            <ConversationItem
-              key={conversation.id}
-              isActive={isActive}
-              onClick={handleOnclick}
-              conversation={conversation}
-            />
-          );
-        })}
+              return (
+                <ConversationItem
+                  key={conversation.id}
+                  isActive={isActive}
+                  onClick={handleOnclick}
+                  conversation={conversation}
+                />
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
   );
