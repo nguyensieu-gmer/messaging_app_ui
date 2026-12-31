@@ -13,6 +13,7 @@ import { GuestRouter } from "./component/GuestRouter.jsx";
 import { UserProfile } from "./subComponents/UserProfile.jsx";
 import { UserNameChange } from "./subComponents/UserNameChange.jsx";
 import { UserEmailChange } from "./subComponents/userEmailChange.jsx";
+import { DefaultChatBox } from "./subComponents/DefaultChatBox.jsx";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +27,8 @@ const router = createBrowserRouter([
           {
             element: <Dashboard />,
             children: [
-              { index: true, element: <ChatBox /> },
+              { index: true, element: <DefaultChatBox /> },
+              { path: "chat/:conversationId", element: <ChatBox /> },
               {
                 path: "profile",
                 element: <Profile />,
